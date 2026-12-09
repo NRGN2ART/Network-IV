@@ -1,0 +1,1398 @@
+	.LOC	000000
+	012005		; XXX should be 0
+INTPT:	INT
+
+
+	002400
+	002600
+	006373
+	000001
+	000407
+	000461
+	000007
+	004747
+	100041
+	012134
+	177777
+	000002
+	014411
+	000002
+	013000
+	013000
+	014000
+	015000
+	016000
+	016011
+	013002
+	010205
+	177761
+	177730
+	000725
+	177732
+	177733
+	177734
+	000362
+	177761
+
+	.LOC 40
+CSWPT:	002000		; Current switch list ptr
+PSWPT:	002100		; Previous switch list ptr
+DISPT:	010200		; Display list ptr
+
+	002200
+	002300
+	002400
+	002600
+	000400
+	014160
+	177770
+	000776
+	002215
+	125204
+	006064
+	012337
+	100401
+
+	.LOC	60
+RDSPT:	RDSW		; Read switch subroutine pointer
+SWLPT:	SWLIST		; Switch list subroutine pointer
+	001200
+	001300
+	001340
+DMAPT:	DMAP1		; Map switch list subroutine pointer
+COPPT:	COPY		; Copy temp list into life list subrotine pointer
+LFPT:	LIFE		; Life subr ptr
+LLPT:	013000		; List list ptr
+KLPT:	014000		; Kill list ptr
+BLPT:	015000		; Birth list ptr
+ALPT:	016000		; Abort list ptr
+TPTPT:	T1		; Life test list ptr
+TEMPT:	003000		; Temp list pointer
+
+
+	010225
+	000001
+
+	.LOC 100
+CSW0:	0		; \
+CSW1:	0		; | Current switch packed words
+CSW2:	0		; |
+CSW3:	0		; /
+NCSW:	0		; # current switch set
+NPSW:	4		; # previous switch set	; XXX should be 0
+NDISP:	0		; # in disp list
+L107:	0
+L110:	0
+UPKFL:	0		; Unpack switches flag
+FREQ:	2		; Real-time clock control; 2 = 100HZ
+L113:	034022
+L114:	034022
+L115:	034022
+L116:	034022
+L117:	034022
+
+	000004
+	163532
+	000077
+	000000
+	000000
+	000000
+	001060
+	000017
+	040021
+	000000
+	000000
+	000000
+	000000
+	000000
+	000416
+	016022
+	000000
+	000000
+	000000
+	024165
+	000000
+	000140
+	177777
+	010606
+	000015
+	012337
+	000000
+	000000
+	000003
+	001153
+	000345
+	006343
+	000003
+	000000
+	000002
+	001024
+	000000
+	000003
+	001344
+	000000
+	000001
+	000000
+	100000
+	000010
+	000010
+	000000
+	000000
+	000000
+
+	.LOC	200
+NTEMP:	0		; # in temp list
+NTBB:	0		; # to be born
+NTBA:	0		; # in abort list
+NTBK:	0		; # number to be killed
+NLIVE:	0		; # alive
+KLIV1:	177776		; \
+KLIV2:	177775		; | Constants used in life tests
+BORN1:	177775		; |
+BORN2:	177774		; /
+
+
+	000000
+	000000
+	000000
+	000511
+	004064
+	001345
+	000444
+	000000
+	000000
+	000074
+	000144
+	000001
+	000416
+	010307
+	010307
+	010342
+	010222
+	000120
+	000000
+	000076
+	010344
+	010344
+	010426
+	010344
+	000062
+	000000
+	030740
+	010476
+	010476
+	010573
+	010427
+	000143
+	000000
+	177777
+	010575
+	010575
+	010575
+	010575
+	177777
+	177777
+	177777
+	000000
+	177777
+	000000
+	006103
+	000000
+	006120
+	101004
+	006200
+	101005
+	040150
+	040211
+	040210
+	040054
+	006105
+
+	.LOC	300
+T1:	000077		;  0,-1 S
+T2:	007477		; -1,-1 SW
+T3:	007400		; -1, 0 W
+T4:	007401		; -1,+1 NW      Offsets for life tests
+T5:	000001		;  0,+1 N
+T6:	000401		; +1,+1 NE
+T7:	000400		; +1, 0 E
+T8:	000477		; +1,-1 SE
+
+	102400
+	040153
+	040161
+	040152
+	040176
+	040175
+	040171
+	040213
+	020026
+	040165
+	040160
+	024537
+	044155
+	024533
+	044147
+	024027
+	044154
+	024223
+	044145
+	020173
+	040174
+	020526
+	040527
+	020525
+	040526
+	020212
+	101004
+	002124
+	006121
+	034412
+	000350
+	000355
+	000000
+	020037
+	006101
+	020035
+	006101
+	000000
+	024222
+	106405
+	006111
+	024501
+	004516
+	020205
+	101004
+	000374
+	030034
+	004574
+	020153
+	101004
+	000376
+	000407
+	000000
+	004527
+	000000
+	000006
+
+	.LOC	0400
+	SUBO	0,0		; Clear AC0, carry
+	SUB	1,1		; Clear AC1
+	SUB	2,2		; Clear AC2
+	SUB	3,3		; Clear AC3
+	STA	0,NLIVE
+	STA	0,NTEMP
+	STA	0,NDISP
+	STA	0,NCSW
+	STA	0,NPSW
+	STA	0,L107
+	STA	0,L110
+	STA	0,UPKFL
+	STA	0,L113
+	STA	0,L114
+	STA	0,L115
+	STA	0,L116
+	STA	0,L117
+
+	IORST
+	LDA	0,FREQ		; Set RTC to 100HZ
+	DOAS	0,RTC
+
+	INTEN			; Enable interrupts
+
+CALL:	SUBO	0,0		; Clear AC0, carry
+CALL1:	JSR	@RDSPT		; Call Read Switch, update UPKFL
+	SUBO	0,0		; Clear AC0, carry
+	LDA	0,UPKFL		; Check if UPKFL set
+	MOV	0,0,SZR
+	JSR	@SWLPT		; Yes; call Switch List
+	SUBO	0,0		; Patch space
+	SUBO	0,0		;   "
+	SUBO	0,0		;   "
+	SUBO	0,0		;   "
+
+CONT1: 	SUBO	0,0		; Map switch list to tmp subr
+	JSR	@DMAPT
+
+CONT2:	SUBO	0,0		; Copy temp to list subroutine
+	JSR	@COPPT
+
+CONT3:	SUBO	0,0		; Copy temp to life subr
+	JSR	@LFPT
+
+BREAK:	LDA	0,NLIVE		; This routine sees if
+	MOV	0,0,SZR		;   NLIVE = previous NLIVE
+	JMP	CALL1		;   for KSTAG # of times (777).
+	STA	0,NDISP		;   Kill life when static
+	JMP	CALL		;   patterns are left
+
+	000402
+	147400
+	000005
+	014171
+	000763
+	000762
+	000000
+	000710
+	001150
+	020040
+	000040
+	020037
+	000037
+	002124
+	024146
+	151004
+	125005
+	001401
+	000541
+	125202
+	000000
+	001401
+	054215
+	135220
+	035400
+	125402
+	175300
+	030047
+	173405
+	002215
+	004453
+	000000
+	112404
+	000000
+	002215
+	000000
+	030043
+	125102
+	151400
+	044216
+	004441
+	000404
+	054215
+	125100
+	044216
+	020030
+	040217
+	000000
+	125100
+	125100
+	125100
+	044216
+	125100
+	030043
+	020032
+	000000
+	133000
+	004420
+	014217
+	000000
+	002215
+	102400
+	034172
+	175112
+	006102
+	124441
+	175004
+	002405
+	034161
+	175004
+	006101
+	002401
+	000602
+	054214
+	034033
+	172014
+	000411
+	020200
+	101202
+	000422
+	141000
+	004754
+	102400
+	004752
+	102401
+	141000
+	010210
+	004746
+	000000
+	162404
+	002214
+	020035
+	004741
+	010224
+	102400
+	040210
+	002214
+	020210
+	006063
+	000777
+	040210
+	022045
+	004727
+	010210
+	000775
+	002214
+	054217
+	020200
+	101102
+	000414
+	020036
+	000177
+	030051
+	000000
+	004713
+	151404
+	000775
+	102400
+	040224
+	040210
+	002217
+	030224
+	024030
+	132400
+	020222
+	112400
+	020035
+	004676
+	151404
+	000775
+	024403
+	004623
+	000761
+	001540
+	026455
+	006455
+	006111
+	123400
+	010023
+	002115
+	001556
+	057136
+	000000
+	054214
+	000000
+	002214
+	024035
+	000377
+	034044
+	000000
+	143001
+	163000
+	034405
+	024045
+	122015
+	162400
+	000672
+	000055
+	000000
+	054411
+	054203
+	021402
+	101213
+	000423
+	021401
+	004434
+	010344
+	021402
+	024041
+	004445
+	010344
+	113413
+	006107
+	176400
+	002427
+	006421
+	030037
+	006107
+	020224
+	024222
+	106405
+	104000
+	034203
+	030026
+	000000
+	034417
+	000000
+	010344
+	000744
+	020442
+	006434
+	010142
+	150460
+	006434
+	125260
+	010104
+	042020
+	020176
+	004741
+	000404
+	040200
+	147377
+	000404
+	006111
+	176620
+	040221
+	000403
+	122436
+	000420
+	125003
+	024172
+	041775
+	002214
+	125377
+
+	.LOC	1000
+RDSW:	STA	3,RTNRD
+	SUBO	0,0		; AC0 = UPKFLG AC
+	SUB	1,1		; AC1 = ENABLE AC
+	SUB	2,2		; AC2 = SWAP AC
+	SUB	3,3		; AC3 = INPUT AC
+RD0:	DOA	1,76		; Output _ _ _ _ _ 0 to "A" reg
+				;   Enable CSW0
+	LDA	2,CSW0		; Get old SW word
+	DIA	3,76		; Input new SW word
+	SUB#	2,3,SZR		; Compare
+	INC	0,0		; Set flag if different
+	STA	3,CSW0		; Save new SW word
+RD1:	INC	1,1		; Output _ _ _ _ _ 1 to "A" reg
+	DOA	1,76		;   Enable CSW1
+	LDA	2,CSW1		; Get old SW word
+	DIA	3,76		; Input new SW word
+	SUB#	2,3,SZR		; Compare
+	INC	0,0		; Set flag if different
+	STA	3,CSW1		; Save new SW word
+RD2:	INC	1,1		; Output _ _ _ _ _ 2 to "A" reg
+	DOA	1,76		;   Enable CSW 2
+	LDA	2,CSW2		; Get old SW word
+	DIA	3,76		; Input new SW word
+	SUB#	2,3,SZR		; Compare
+	INC	0,0		; Set flag if different
+	STA	3,CSW2		; Save new switch word
+RD3:	INC	1,1		; Output _ _ _ _ _ 3 to "A" reg
+	DOA	1,76		;   Enable CSW 3
+	LDA	2,CSW3		; Get old SW word
+	DIA	3,76		; Input new SW word
+	SUB#	2,3,SZR		; Compare
+	INC	0,0		; Set flag if different
+	STA	3,CSW3		; Save old SW word
+TSTFL:	MOV	0,0,SZR		; Test AC0 for non-zerp
+	ISZ	UPKFL		; Set flag if so
+	JMP	@RTNRD		; Exit
+	JMP	@RTNRD		; Exit
+RTNRD:	000427			; XXX should be 0
+
+
+	101005
+	000545
+	020207
+	101200
+	101200
+	030032
+	113520
+	020526
+	113000
+	025000
+	031001
+	000000
+	054023
+	102400
+	040215
+	040221
+	000413
+	024216
+	030217
+	125005
+	151004
+	151121
+	000513
+	125102
+	000403
+	010023
+	000000
+
+	.LOC 1100
+SWLIST:	STA	3,RTNSW		; Pointer and total swap
+	LDA	0,CSWPT		; \  Current switch list ptr
+	LDA	1,PSWPT		; |  Previous switch list ptr
+	LDA	2,NCSW		; |  # current switch set
+	STA	2,NPSW		; |  # previous switch set
+	STA	1,CSWPT		; |
+	STA	0,PSWPT		; /
+	SUBO	2,2		; Coordinate AC
+	STA	2,NCSW		; Set to 0
+
+SETUP:	STA	1,20
+
+GET:	LDA	0,CSW0		; Get first switch word
+	JSR	UPK
+	LDA	0,CSW1
+	JSR	UPK
+	LDA	0,CSW2
+	JSR	UPK
+	LDA	0,CSW3
+	JSR	UPK
+	SUBO	0,0
+	STA	0,UPKFL		; Clears
+	JMP	@RTNSW
+
+UPK:	STA	3,UPKSV
+	SUBO	1,1
+	INCZL	1,1		; AC1 <- 1, carry clear
+	STA	1,XCNT		; Set XCNT to 2
+	MOVZL	1,1
+	MOVZL	1,1
+	STA	1,YCNT		; Set YCNT to 8
+
+ROT:	MOVZL	0,0,SNC		; Test a bit (shift left, skip if set)
+	JMP	SERV
+	STA	2,@20		; List a coordinate pair *
+	ISZ	NCSW		; Tally this word
+
+SERV:	INC	2,2		; Increments AC2 IN Y
+	DSZ	YCNT
+	JMP	ROT
+	STA	1,YCNT		; Reset YCNT = 8
+	LDA	1,KX		; KX = 400
+	ADD	1,2		; Increment X byte
+	LDA	3,YMSK		; YMSK = 3400
+	AND	3,2		; Clears Y byte
+
+; * AC2 CARRIES THE APPROPRIATE RUNNING 
+; TOTAL IN S,Y OF THE BIT BY BIT
+; UNPPACKING OF THE 4 SWITCH WORDS
+
+LAST:	DSZ	XCNT
+	JMP	ROT
+	JMP	@UPKSV
+
+RTNSW:	433			; XXX should be 0
+UPKSV:	001122			; XXX should be 0
+XCNT:	0
+YCNT:	400			; XXX should be 0
+KX:	400
+YMSK:	003400
+
+	000402
+	151102
+	000412
+	175121
+	000434
+	030220
+	113413
+	010214
+	103777
+	147377
+	122777
+	040220
+	000670
+	006111
+	000105
+	054460
+	102440
+	020110
+	101004
+	000452
+	020113
+	101102
+	000447
+	020120
+	040450
+	102440
+	040447
+	020044
+	040020
+	020045
+	101400
+	024443
+	123400
+	030002
+	143000
+	040045
+	022045
+	105000
+	030435
+	176620
+	143400
+	163000
+	030432
+	147400
+	176440
+	034123
+	175004
+	006063
+	042020
+	125005
+	000405
+	010416
+	124400
+	044113
+	000405
+	010412
+	014410
+	000744
+	000401
+	020406
+	040110
+	102440
+	002401
+	000000
+	000000
+	000000
+	000177
+	076000
+	001777
+	040000
+	040002
+	100000
+	001221
+	100000
+	040520
+	040000
+	170000
+	016401
+	000000
+	054432
+	123000
+	024121
+	034430
+	125203
+	101201
+	143220
+	175404
+	000774
+	125260
+	040121
+	030421
+	034421
+	163400
+	147400
+	107000
+	121000
+	030743
+	176620
+	143400
+	163000
+	030740
+	147400
+	030122
+	147400
+	002401
+	000000
+	000020
+	177400
+	000377
+	044434
+	000000
+	054416
+	070477
+	151113
+	000411
+	034413
+	173400
+	020043
+	040020
+	052020
+	102440
+	101400
+	040107
+	102440
+	002401
+	000000
+	077777
+	014411
+	000416
+	010407
+	006116
+	002123
+	125400
+	000761
+	000132
+	000125
+	000006
+	000132
+	000000
+	003100
+	000050
+	000001
+	000000
+
+	.LOC	 001400
+DMAP1:	STA	3,RDMP1		; Save return
+	LDA	0,NCSW		; Any in current sw?
+	MOV	0,0,SNR
+	JMP	EXITM		; No, return
+	NEG	0,1		; AC1 = loop count
+	SUBO	0,0		; \
+	STA	0,NDSPM		; |
+	LDA	0,CSWPT		; | Initialize lists and pointers
+	STA	0,20		; |
+	LDA	0,TEMPT		; |
+	STA	0,21		; /
+
+TRANS:	LDA	3,RDMSK		; RDMSK = 7477
+	READS	2		; Read front panel switches
+	MOVL#	2,2,SZC		; Skip if bit 0 set
+	SUBO	2,2		; Clear AC2, carry
+	AND	3,2		; 
+MLOOP:	LDA	0,@20		; \
+	ADD	2,0		; |
+	STA	0,@21		; |
+	ISZ	NDSPM		; | Transfer loop
+	INC	1,1,SZR		; |
+	JMP	MLOOP		; |
+	LDA	0,NDSPM		; /
+
+EXITM:	STA	0,NTEMP
+	JMP	@RDMP1
+RDMP1:	000441			; XXX should be 0
+RDMSK:	007477
+NDSPM:	4			; XXX should be 0
+
+	004416
+	044144
+	101004
+	000404
+	006116
+	000405
+	000765
+	006112
+	000116
+	000773
+	030026
+	004560
+	010143
+	002123
+	034410
+	034410
+	125203
+	101201
+	143220
+	175404
+	000774
+	125260
+	002214
+	177760
+	054166
+	054216
+	030150
+	020176
+	101004
+	000403
+	006103
+	002505
+	145004
+	000404
+	006112
+	100111
+	024524
+	044150
+	020477
+	040021
+	004561
+	020213
+	101005
+	004556
+	020176
+	101004
+	000410
+	014145
+	000403
+	010145
+	000404
+	030147
+	004530
+	010147
+	034152
+	175004
+	000742
+	102400
+	040176
+	020213
+	101004
+	002166
+	010216
+	004532
+	020043
+	030442
+	146512
+	106512
+	006455
+	106400
+	002216
+	020455
+	030045
+	132513
+	106512
+	000406
+	020044
+	106401
+	024424
+	010216
+	002216
+	034041
+	000000
+	132513
+	106512
+	002166
+	044150
+	000765
+	010141
+	034166
+	000677
+	010152
+	000720
+	102400
+	040152
+	000724
+	010142
+	000770
+	000045
+	000000
+
+	.LOC	1600
+COPY:	STA	3,COPSV		; Save return
+	LDA	0,NTEMP
+	MOV	0,0,SNR		; Any in temp list?
+	JMP	@COPSV		; No, return
+	LDA	0,NLIVE		; Any NLIVE?
+	MOV	0,0,SNR
+	JMP	NOLIV		; If NLIVE = 0, temp list is copied directly
+CMPR:	LDA	0,TEMPT		; NLIVE != 0, then look for
+	STA	0,20		;   each temp list entry in
+	LDA	0,LLPT		;   live list, if present do not
+				;   list, only list if not
+				;   already in the live list
+	STA	0,21
+	LDA	1,NLIVE		; \
+	ADD	0,1		; | Set a pointer to bottom
+	STA	1,22		; |   of live list
+	LDA	0,NTEMP		; |
+	NEG	0,0		; /
+
+SAME:	LDA	2,@20		; Set first temp location
+	NEG	2,2
+	JSR	DUPL		; AC2 carries negative of
+	INC	0,0,SZR		;   location to be conpared
+	JMP	SAME
+
+ALL:	JMP	@COPSV
+
+COPSV:	443			; XXX should be 0
+
+DUPL:	STA	3,DSAV		; Save return -- this subr does the actual comparison
+	LDA	1,NLIVE
+	NEG	1,1
+SLOOP:	LDA	3,@21		; Get first live location
+	ADD	2,3,SNR		; Same as temp loc under test?
+	JMP	@DSAV		; Yes, found; exit
+	INC	1,1,SZR		; No, look again
+	JMP	SLOOP
+
+NOTIN:	NEG	2,2		; Not in list
+	STA	2,@22		; Load at bottom of live list
+	ISZ	204		; NLIVE <- NLIVE + 1
+	JMP	@DSAV		; Return
+
+DSAV:	1623			; XXX should be 0
+
+NOLIV:	LDA	0,LLPT		; NLIVE = 0, Set pt to head of live list
+	STA	0,21
+	LDA	0,TEMPT		; Set pt to head of temp list
+	STA	0,20
+	LDA	0,NTEMP		; Setup counter = -NTEMP
+	NEG	0,0
+
+DUP:	LDA	1,@20		; \
+	STA	1,@21		; |
+	ISZ	NLIVE		; | Transfer loop
+	INC	0,0,SZR		; |
+	JMP	DUP		; /
+	JMP	@COPSV		; Done, return
+
+	.LOC	010000
+INT:	SKPDN	RTC		; Exit if clock did not interrupt
+	JMP	RET
+
+SAVE:	STA	0,SAV0		; \
+	STA	1,SAV1		; |
+	STA	2,SAV2		; | Save AC0-3 and carry
+	STA	3,SAV3		; |
+	SUBCL	0,0		; |
+	STA	0,SAVC		; /
+
+TICK:	ISZ	L114
+	NIO	76
+	ISZ	L113
+	NIO	76
+	ISZ	L115
+	NIO	76
+	ISZ	116
+	NIO	76
+	ISZ	117
+	NIO	76
+	JMP	DISP
+
+	000000
+	010024
+	010025
+	010026
+	010027
+	010030
+	010031
+	010032
+	010033
+	010034
+	010035
+	010036
+	010036
+
+DISP:	SUBZR	0,0		; Set  AC0=140000 (Clear Display)
+	MOVOR	0,0		; (ENABL)
+	DOCP	0,76		; Clear display
+	LDA	0,NDISP
+	MOV	0,0,SNR	
+	JMP	FOO
+	NEG	0,1
+	SUBZR	0,0		; Set AC0=040000 (Mode L: latch lamp location))
+	MOVZR	0,0		; (ENABL)
+	DOC	0,76		; set Mode L (Latch lamp location)
+	LDA	0,DISPT
+	STA	0,27		; *** Autoindex 27 only used by interrupt ***
+
+DLOOP:	LDA	0,@27		; Get a lamp location
+	DOA	0,76		; Latch location
+	NIOP	76		; Turn on lamp
+	INC	1,1,SZR
+	JMP	DLOOP		; Done? No
+
+FOO:	LDA	0,L114
+	LDA	1,BAR
+	AND	1,0,SZR
+	JMP	RESTOR
+	LDA	0,L107
+	MOV	0,0,SNR	
+	JMP	FUBAR
+
+; XXX unused sound code
+	NEG	0,1
+	SUBZR	0,0
+	DOC	0,76
+	LDA	0,43
+	STA	0,27
+FOO1:	LDA	0,@27
+	DOBP	0,76		; sound
+	INC	1,1,SZR
+	JMP	FOO1
+
+FUBAR:	LDA	0,L110	
+	MOV	0,0,SNR
+	JMP	RESTOR
+
+; XXX unused sound code
+	NEG	0,1
+	SUBO	0,0
+	DOC	0,76
+	LDA	0,44
+	STA	0,27
+FOO4:	LDA	0,@27
+	DOBP	0,76	
+	INC	1,1,SNR	
+	JMP	FOO2
+	LDA	0,FOO5
+	STA	0,FOO6
+FOO3:	DSZ	.+26
+	JMP	FOO3
+	JMP	FOO4
+FOO2:	SUBO	0,0
+	STA	0,L110
+
+
+
+RESTOR:	SUBO	0,0		; Restore AC 0-3 and carry
+	LDA	0,SAVC
+	MOVR	0,0
+	LDA	0,SAV0
+	LDA	1,SAV1
+	LDA	2,SAV2
+	LDA	3,SAV3
+RET:	NIOS	RTC		; Clear clock flag
+	INTEN			; Interrupt on
+	JMP	@0		; Return to background program
+
+SAV0:	0
+SAV1:	JMP	3		; XXX should be 0
+SAV2:	JMP	0
+SAV3:	JMP	.+45		; XXX should be 0
+SAVC:	JMP	0
+BAR:	JMP	7
+FOO5:	JMP	40
+FOO6:	JMP	0
+
+	.LOC	012000
+LIFE:	STA	3,LSAV		; Save return
+
+GINIT:	SUBO	0,0		; \
+	STA	0,NTBB		; | Clear birth, abort and kill lists
+	STA	0,NTBA		; |
+	STA	0,NTBK		; /
+	LDA	0,LLPT		; \
+	STA	0,20		; |
+	LDA	0,KLPT		; | Set autoindex pointers to lists
+	STA	0,22		; |
+	LDA	0,BLPT		; |
+	STA	0,23		; |
+	LDA	0,ALPT		; |
+	STA	0,24		; /
+	LDA	0,NLIVE		; NLIVE = 0?
+	MOV	0,0,SNR
+	JMP	@LSAV		; Yes, exit
+	STA	0,LCNT		; No, intialize counter = NLIVE
+
+LEXAM:	LDA	0,@20		; Get first live location
+	STA	0,LHLD1		; Save in buffer
+	SUBO	0,0
+	STA	0,NTOT1		; Clear NTOT1
+	LDA	0,TPTPT		; Initialize testpointer pointer
+	STA	0,TPT1		; Put in first testpointer
+	LDA	0,K8		; K8 = 10
+	STA	0,CTBA		; Set counter for eight times
+
+LEACH:	LDA	0,@TPT1		; Get first test (offset)
+	LDA	2,MSKL
+	LDA	1,LHLD1
+	ADD	1,0		; Offset location
+	AND	2,0		; Mask carry outs
+	NEG	0,0		; Negate
+	JSR	LTEST		; Do LTEST subroutine
+	ISZ	TPT1		; Increment testpointer
+	DSZ	CTBA		; Last?
+	JMP	LEACH		; No, do again
+
+NCNT:	LDA	0,NTOT1		; How many live neighbors
+	LDA	1,KLIV1		; KLIV1 = -2
+	ADD	0,1,SNR		; N = 2?
+	JMP	CONT0		; Yes, loc may stay alive
+	LDA	1,KLIV2		; KLIV2 = -3
+	ADD	0,1,SNR		; N = 3?
+	JMP	CONT0		; Yes, loc may stay alive
+
+DSGK:	LDA	0,20		; No, get address of location
+	STA	0,@22		; Store in kill list
+	ISZ	NTBK		; Tally (NTBK = "Number to be killed")
+
+CONT0:	DSZ	LCNT		; Last live loc to test
+	JMP	LEXAM		; No, go back
+	JMP	CINIT		; Yes, done with 1st part of life
+
+LTEST:	STA	3,LTSAV		; AC0 contains -(1st offset)
+	LDA	2,LLPT		; Initialize a second line list index
+	STA	2,21
+	LDA	2,NLIVE		; And a counter
+	STA	2,SCNT
+
+DOTST:	LDA	1,@21		; Look at least in livelist
+	ADD	0,1,SNR
+	JMP	YES		; Found; neighbor is live
+	DSZ	SCNT		; Done?
+	JMP	DOTST		; Do again
+	JMP	BATST		; Not found, to birth/abort test
+
+YES:	ISZ	NTOT1		; Increment NTOT1 to indicate
+	JMP	@LTSAV		;   a live neighbot, and return
+
+BATST:	LDA	2,NTBA		; Compare with abort list to
+	MOV	2,2,SNR		;   see if already lissted
+	JMP	BINIT
+	STA	2,ATALY
+	LDA	2,ALPT
+	STA	2,25
+
+TRY:	LDA	1,@25		; \
+	ADD	0,1,SNR		; | Compare loop
+	JMP	@LTSAV		; |
+	DSZ	ATALY		; /
+	JMP	TRY
+
+BINIT:	NEG	0,0		; Not found, do birth test
+	SUBO	2,2		; Re-negate 1st offset
+	STA	2,NTOT2		;   and zero NTOT2 to count
+				;   birth neighbors
+
+BEXAM:	LDA	2,TPTPT		; Set up 2nd testpointer
+	STA	2,TPT2
+	LDA	2,K8		; And a countere for 8 times
+	STA	2,CT8B
+
+BEACH:	LDA	1,@TPT2		; Offset the offset
+	ADD	0,1
+	LDA	3,MSKL		; Mask carry out 1
+	AND	3,1
+	NEG	1,1
+	JSR	BTEST		; With AC1-(2nd offset)
+	ISZ	TPT2		; Increment testpointer #2
+	DSZ	CT8B		; Last time?
+	JMP	BEACH		; No, do again
+
+NOT3:	LDA	2,NTOT2		; Yes, how many neighbors?
+	LDA	3,BORN1		; BORN1 = -3
+	ADD	2,3,SNR
+	JMP	DSGB		; 3 live neighbors, list as a birth location
+
+DSGA:	STA	0,@24		; Too few (or too many) to be born
+	ISZ	NTBA		; Tally abort
+	JMP	@LTSAV		; Return to LEACH
+
+DSGB:	STA	0,@23		; Birth listing
+	ISZ	NTBB		; Tally
+	JMP	DSGA		; List also in abort list to
+				;   avoid checking again
+
+BTEST:	STA	3,BSAV		; Compare 2nd offset against live list
+	LDA	2,LLPT
+	STA	2,26
+	LDA	2,NLIVE
+	STA	2,BCNT
+	LDA	2,BORN2
+	STA	2,IS4		; Counter to indicate reaching
+				;   neighbor count of 4
+
+DTST2:	LDA	2,@26		; \
+	ADD	1,2,SNR		; |
+	JMP	YES2		; | Compare loop
+	DSZ	BCNT		; |
+	JMP	DTST2		; /
+	JMP	@BSAV		; Not found, return
+
+YES2:	ISZ	NTOT2		; Found, increment NTOT2
+	ISZ	IS4		; Fourth live neighbor?
+	JMP	@BSAV		; No, do again
+	JMP	DSGA		; Yes, exit directly to designate
+				;  and list as abort location
+
+WAY:	JMP	@LSAV
+
+LSAV:	445			; \				XXX should be 0
+LCNT:	0			; |
+LHLD1:	002404			; |				XXX should be 0
+NTOT1:	1			; |
+TPT1:	310			; |				XXX should be 0
+K8:	10			; |
+CTBA:	0			; |
+MSKL:	7477			; |         Various constants and buffers
+LTSAV:	ISZ	@40		; |         used in life subr only     XXX should be 0
+SCNT:	0			; |
+ATALY:	0			; |
+NTOT2:	1			; |					XXX should be 0
+TPT2:	310			; |					XXX should be 0
+CT8B:	JMP	0		; | 000000
+BSAV:	ISZ	@125		; | 012125
+IS4:	ANDCS#	3,3,SZR		; | 177774
+BCNT:	JMP	0		; / 000000
+
+CINIT:	SUBO	0,0		; \
+	SUB	1,1		; | Initialize kill and birth list
+	LDA	0,KLPT		; | pointers and tallys
+	STA	0,20		; |
+	LDA	0,BLPT		; |
+	STA	0,21		; /
+	LDA	0,NTBK		; And to be killed?
+	MOV	0,0,SNR		; Go to add birth list to live list
+	JMP	NOKIL
+	STA	0,KTALY
+	LDA	0,NTBB		; Any to be born?
+	MOV	0,0,SNR
+	JMP	GARB		; Some to be killed but not to be
+				;   born, go to garbage routine
+	STA	0,BTALY
+
+OVWRT:				; Some to be killed *and* born
+	LDA	0,@20		; Get a kill address
+	STA	0,KPT
+	LDA	0,@21		; Get a birth locatio
+	STA	0,@KPT		; Store at kill address. This
+				;   overwriting at the location
+				;   with a birth location in live
+				;   list
+	DSZ	KTALY		; Last kill list entry
+	MOV	0,0,SKP		; No, always skip
+	JMP	KDONE		; Yes, test for last birth entry
+	DSZ	BTALY		; Last birth?
+	JMP	OVWRT		; No, go back
+	JMP	GARB		; Yes, go to garbage
+
+NOKIL:	LDA	0,NTBB		; None to kill, but some to be born?
+	MOV	0,0,SNR
+	JMP	UPDT2
+	STA	0,BTALY		; Yes, initialize BTALY again
+	JMP	EXTEN		; Go to extend live list with birth list
+
+KDONE:	DSZ	BTALY		; Finished with birth list?
+	JMP	EXTEN		; No, go to extend
+	JMP	UPDT2		; Yes, go to update 2
+
+EXTEN:	LDA	0,LLPT		; This routine copies birth list
+				;   into head of live list
+	LDA	1,NLIVE
+	ADD	0,1
+	STA	0,22
+
+AGN2:	LDA	0,@21		; \
+	STA	0,@22		; |
+	ISZ	NLIVE		; | COPY LOOP
+	DSZ	BTALY		; |
+	JMP	AGN2		; /
+	JMP	UPDT2
+
+GARB:	LDA	0,NLIVE		; SET PT = END OF LIVE LIST
+	LDA	1,LLPT
+	ADD	0,1
+	STA	1,EVAL		; Save ptr to end in EVAL
+	NEG	1,1
+	LDA	0,20		; Set another pointer equal to
+	STA	0,23		;   correct value of kill lisrt pt.
+	LDA	0,KTALY
+	STA	0,K2TLY
+
+LOOK:	LDA	0,@23		; Compare rest of kill list to
+	ADD	1,0,SNR		;   address of last loc in live
+	JMP	DELET		;   list to see if that location
+	DSZ	K2TLY		;   is designated to be killed.
+	JMP	LOOK		;   If found, simple trim list (DELET)
+
+OVWR2:	LDA	0,@20		; Not found, load live loc at bottom
+	STA	0,KPT2		;   of list overwriting location
+	LDA	0,@EVAL		;   add current kill address
+	STA	0,@KPT2
+
+DELET:	ADC	0,0		; AC0 <- 1; trim list by decrementing NLIVE
+	LDA	1,NLIVE
+	ADD	1,0
+	STA	0,NLIVE
+	DSZ	KTALY		; Last to be killed?
+	JMP	GARB		; No, go back
+
+UPDT2:	LDA	0,DISPT		; Copy live list into
+	STA	0,20		;   display list
+	LDA	0,LLPT
+	STA	0,21
+	LDA	1,NLIVE
+	MOV	1,1,SNR
+	JMP	@LSAV
+124400
+	INTDS
+LLP:	LDA	0,@21		; \
+	STA	0,@20		; | Copy loop
+	INC	1,1,SZR		; |
+	JMP	LLP		; /
+	LDA	0,NLIVE	
+	STA	0,NDISP
+	INTEN
+	JMP	WAY
+KTALY:	0
+BTALY:	0
+KPT:	013001			; XXX should be 0
+EVAL:	013001			; XXX should be 0
+K2TLY:	1			; XXX should be 0
+KPT2:	013002			; XXX should be 0
+	0
+	.END	000000
